@@ -48,27 +48,27 @@ export function getGamePath(
   const libraryContent = fsReadToString(findLibraryfolders(steamPath))
   if (isPromise(libraryContent)) {
     return libraryContent
-      .then(parseLibraryfolders)
+      .then(v => vdf.parse(v) as SteamLibraryList)
       .then(list => findManifest(id, list))
       .then((manifestPath) => {
         if (!manifestPath)
           return
 
         return (fsReadToString(manifestPath) as Promise<string>)
-          .then(parseManifest)
-          .then(getInstallDirFromManifest)
+          .then(v => vdf.parse(v) as AppManifest)
+          .then(v => v.AppState.installdir)
           .then(installDir => join(dirname(manifestPath), 'common', installDir))
       },
       )
   }
 
-  const libraries = parseLibraryfolders(libraryContent)
+  const libraries = vdf.parse(libraryContent) as SteamLibraryList
   const manifestPath = findManifest(id, libraries)
 
   if (!manifestPath)
     return
-  const manifest = parseManifest(fsReadToString(manifestPath) as string)
-  const installDir = getInstallDirFromManifest(manifest)
+  const manifest = vdf.parse(fsReadToString(manifestPath) as string) as AppManifest
+  const installDir = manifest.AppState.installdir
   return join(dirname(manifestPath), 'common', installDir)
 }
 
@@ -84,10 +84,6 @@ export function findLibraryfolders(steamPath: string) {
   return join(steamPath, 'steamapps/libraryfolders.vdf')
 }
 
-export function parseLibraryfolders(content: string) {
-  return vdf.parse(content) as SteamLibraryList
-}
-
 export function findManifest(id: string | number, list: SteamLibraryList) {
   const library = Object.values(list.libraryfolders).find(({ apps }) => Object.keys(apps).includes(id.toString()))
   if (!library)
@@ -96,19 +92,10 @@ export function findManifest(id: string | number, list: SteamLibraryList) {
   return join(library.path, 'steamapps', `appmanifest_${id}.acf`)
 }
 
-export function parseManifest(content: string) {
-  return vdf.parse(content) as AppManifest
-}
-
-export function getInstallDirFromManifest(manifest: AppManifest) {
-  return manifest.AppState.installdir
-}
-
-// steam path, 'steamapps/libraryfolders.vdf'
+/** `<steam-path>/steamapps/libraryfolders.vdf` */
 export interface SteamLibraryList {
   libraryfolders: Record<string, SteamLibrary>
 }
-
 export interface SteamLibrary {
   path: string
   label: string
@@ -120,7 +107,7 @@ export interface SteamLibrary {
   apps: Record<string, number>
 }
 
-// steamapps/appmanifest_{id}.acf
+/** `<steam-library-path>/steamapps/appmanifest_${id}.acf` */
 export interface AppManifest {
   AppState: AppState
 }
@@ -130,6 +117,7 @@ export interface AppState {
   LauncherPath: string
   name: string
   StateFlags: string
+  /** You need to add pre route to this. This is basically the game's name. */
   installdir: string
   LastUpdated: string
   LastPlayed: string
