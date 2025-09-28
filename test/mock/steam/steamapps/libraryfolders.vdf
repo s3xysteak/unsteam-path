@@ -1,0 +1,37 @@
+"libraryfolders"
+{
+	"0"
+	{
+		"path"		"G:\\steam"
+		"apps"
+		{
+      "//"    "mock"
+		}
+	}
+	"1"
+	{
+		"path"		"E:\\SteamLibrary"
+		"apps"
+		{
+      "//"    "mock"
+		}
+	}
+	"2"
+	{
+		"path"		"F:\\SteamLibrary"
+		"apps"
+		{
+      "//"    "mock"
+		}
+	}
+	"3"
+	{
+    "//"      "Just for test. Relative to <rootDir>"
+		"path"		"test/mock/SteamLibrary"
+		"apps"
+		{
+			"550"		"14964348664"
+			"563"		"897344271"
+		}
+	}
+}

@@ -1,0 +1,57 @@
+{
+  "name": "unsteam-path",
+  "type": "module",
+  "version": "0.0.0",
+  "packageManager": "pnpm@10.17.1",
+  "description": "Get steam path/game path in YOUR environment",
+  "author": "s3xysteak",
+  "license": "MIT",
+  "homepage": "https://github.com/s3xysteak/unsteam-path",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/s3xysteak/unsteam-path.git"
+  },
+  "bugs": "https://github.com/s3xysteak/unsteam-path/issues",
+  "keywords": [
+    "function",
+    "utils",
+    "steam",
+    "cross-platform"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsdown --watch",
+    "build": "tsdown",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "release": "pnpm typecheck && bumpp",
+    "test": "vitest",
+    "test:once": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@node-steam/vdf": "^2.2.0",
+    "pathe": "^2.0.3"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^5.4.1",
+    "@types/node": "^24.5.2",
+    "bumpp": "^10.2.3",
+    "eslint": "^9.36.0",
+    "publint": "^0.3.13",
+    "tinyexec": "^1.0.1",
+    "tsdown": "^0.15.5",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}
